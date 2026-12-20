@@ -140,8 +140,28 @@ footer{text-align:center;padding:24px;font:11px Arial,sans-serif;letter-spacing:
   </div>
 </section>
 <footer>MADE WITH LOVE · JUST FOR IAN · ♡</footer>
+</script>
 
-</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<section id="adminPanel" hidden>
+  <h2>♡ Admin Dashboard</h2>
+
+  <div id="loginArea">
+    <h3>Admin Login</h3>
+    <input id="adminEmail" type="email" placeholder="Your email">
+    <input id="adminPassword" type="password" placeholder="Your password">
+    <button id="loginButton" type="button">Log In</button>
+    <p id="loginMessage"></p>
+  </div>
+
+  <div id="uploadArea" hidden>
+    <h3>Upload a New Song</h3>
+    <input id="songUpload" type="file" accept="audio/*">
+    <button id="uploadButton" type="button">Upload Song</button>
+    <button id="logoutButton" type="button">Log Out</button>
+    <p id="uploadMessage"></p>
+  </div>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
 const SUPABASE_URL = "https://pcaqmijqoxwigeihlhny.supabase.co";
@@ -152,6 +172,78 @@ const supabase = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_ANON_KEY
 );
+</script>
+<script>
+// Show the admin panel only with ?admin=1
+if (new URLSearchParams(window.location.search).get("admin") === "1") {
+  document.getElementById("adminPanel").hidden = false;
+}
+
+// Admin login
+document.getElementById("loginButton").addEventListener("click", async () => {
+  const email = document.getElementById("adminEmail").value;
+  const password = document.getElementById("adminPassword").value;
+  const message = document.getElementById("loginMessage");
+
+  message.textContent = "Logging in...";
+
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  if (data.user.id !== "a842a237-039e-42ec-b010-d17969bba934") {
+    await supabase.auth.signOut();
+    message.textContent = "You are not authorized to access the dashboard.";
+    return;
+  }
+
+  document.getElementById("loginArea").hidden = true;
+  document.getElementById("uploadArea").hidden = false;
+  message.textContent = "";
+});
+
+// Upload a song
+document.getElementById("uploadButton").addEventListener("click", async () => {
+  const file = document.getElementById("songUpload").files[0];
+  const message = document.getElementById("uploadMessage");
+
+  if (!file) {
+    message.textContent = "Please choose a song first.";
+    return;
+  }
+
+  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+  const filePath = Date.now() + "_" + safeName;
+
+  message.textContent = "Uploading...";
+
+  const { error } = await supabase.storage
+    .from("love-songs")
+    .upload(filePath, file);
+
+  if (error) {
+    message.textContent = "Upload failed: " + error.message;
+    return;
+  }
+
+  message.textContent = "Song uploaded successfully! ♡";
+  document.getElementById("songUpload").value = "";
+});
+
+// Log out
+document.getElementById("logoutButton").addEventListener("click", async () => {
+  await supabase.auth.signOut();
+  document.getElementById("uploadArea").hidden = true;
+  document.getElementById("loginArea").hidden = false;
+  document.getElementById("adminPassword").value = "";
+  document.getElementById("loginMessage").textContent = "You have logged out.";
+});
 </script>
 </body>
 </html>
