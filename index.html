@@ -175,9 +175,11 @@ const supabase = window.supabase.createClient(
 </script>
 <script>
 // Show the admin panel only with ?admin=1
-if (new URLSearchParams(window.location.search).get("admin") === "1") {
-  document.getElementById("adminPanel").hidden = false;
-}
+document.addEventListener("DOMContentLoaded", function () {
+  if (new URLSearchParams(window.location.search).get("admin") === "1") {
+    document.getElementById("adminPanel").hidden = false;
+  }
+});
 
 // Admin login
 document.getElementById("loginButton").addEventListener("click", async () => {
