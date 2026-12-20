@@ -294,7 +294,8 @@ async function loadUploadedSongs() {
 
   const { data: authData } = await supabaseClient.auth.getUser();
   const isAdmin = authData.user?.id === "a842a237-039e-42ec-b010-d17969bba934";
-
+console.log("Current user:", authData.user?.id);
+console.log("Is admin:", isAdmin);
   const { data, error } = await supabaseClient.storage
     .from("love-songs")
     .list("", {
