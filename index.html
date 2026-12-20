@@ -141,35 +141,17 @@ footer{text-align:center;padding:24px;font:11px Arial,sans-serif;letter-spacing:
 </section>
 <footer>MADE WITH LOVE · JUST FOR IAN · ♡</footer>
 
+</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-const picker=document.getElementById('songFiles');
-const list=document.getElementById('trackList');
-const player=document.getElementById('player');
-const audio=document.getElementById('audio');
-const now=document.getElementById('nowPlaying');
-let tracks=[];
-let activeUrl=null;
-function cleanName(name){return name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').trim()||'Untitled song'}
-function render(){
-  list.innerHTML='';
-  if(!tracks.length){list.innerHTML='<div class="empty">Your song collection is waiting here. ♡<br>Add your audio files to listen and download them.</div>';player.hidden=true;return}
-  tracks.forEach((file,i)=>{
-    const url=URL.createObjectURL(file);
-    const row=document.createElement('div');row.className='track';
-    const num=document.createElement('div');num.className='track-number';num.textContent=String(i+1).padStart(2,'0');
-    const info=document.createElement('div');
-    const title=document.createElement('div');title.className='track-title';title.textContent=cleanName(file.name);
-    const meta=document.createElement('div');meta.className='track-meta';meta.textContent=(file.type||'Audio')+' · '+(file.size/1024/1024).toFixed(1)+' MB';
-    info.append(title,meta);
-    const actions=document.createElement('div');actions.className='track-actions';
-    const play=document.createElement('button');play.type='button';play.textContent='▶ Listen';
-    play.addEventListener('click',()=>{if(activeUrl)URL.revokeObjectURL(activeUrl);activeUrl=URL.createObjectURL(file);audio.src=activeUrl;now.textContent='Now playing: '+cleanName(file.name);player.hidden=false;audio.play().catch(()=>{});player.scrollIntoView({behavior:'smooth',block:'nearest'})});
-    const down=document.createElement('a');down.href=url;down.download=file.name;down.textContent='↓ Save';
-    actions.append(play,down);row.append(num,info,actions);list.append(row);
-  });
-}
-picker.addEventListener('change',e=>{tracks=tracks.concat(Array.from(e.target.files||[]).filter(f=>f.type.startsWith('audio/')||/\.(mp3|m4a|wav|ogg|aac|flac)$/i.test(f.name)));picker.value='';render()});
-document.getElementById('clearSongs').addEventListener('click',()=>{tracks=[];if(activeUrl)URL.revokeObjectURL(activeUrl);activeUrl=null;audio.pause();audio.removeAttribute('src');audio.load();render()});
+const SUPABASE_URL = "https://pcaqmijqoxwigeihlhny.supabase.co";
+
+const SUPABASE_ANON_KEY = "sb_publishable_4GBacycg-bNyfqwBl-gZLg_zQc8m3ZL";
+
+const supabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
 </script>
 </body>
 </html>
