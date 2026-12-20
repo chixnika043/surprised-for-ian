@@ -125,7 +125,9 @@ footer{text-align:center;padding:24px;font:11px Arial,sans-serif;letter-spacing:
           Download Song ♡
         </a>
       </div>
-
+<div id="uploadedSongs">
+      <!-- Newly uploaded songs will appear here -->
+    </div>
     </div>
   </div>
 </section>
@@ -210,7 +212,61 @@ document.getElementById("loginButton").addEventListener("click", async () => {
   message.textContent = "";
 });
 
-// Upload a song
+  // Display songs uploaded to Supabase
+async function loadUploadedSongs() {
+  const container = document.getElementById("uploadedSongs");
+
+  const { data, error } = await supabaseClient.storage
+    .from("love-songs")
+    .list("", {
+      limit: 100,
+      sortBy: { column: "created_at", order: "desc" }
+    });
+
+  if (error) {
+    container.textContent = "Unable to load uploaded songs.";
+    return;
+  }
+
+  container.innerHTML = "";
+
+  if (!data || data.length === 0) {
+    container.textContent = "No new songs uploaded yet. ♡";
+    return;
+  }
+
+  data.forEach(song => {
+    const songUrl = supabaseClient.storage
+      .from("love-songs")
+      .getPublicUrl(song.name).data.publicUrl;
+
+    const track = document.createElement("div");
+    track.className = "track";
+
+    const title = document.createElement("h3");
+    title.textContent = "♡ " + song.name.replace(/^\d+_/, "").replace(/_/g, " ");
+
+    const audio = document.createElement("audio");
+    audio.controls = true;
+    audio.preload = "metadata";
+    audio.src = songUrl;
+
+    const download = document.createElement("a");
+    download.href = songUrl;
+    download.download = song.name;
+    download.textContent = "Download Song ♡";
+
+    track.appendChild(title);
+    track.appendChild(audio);
+    track.appendChild(download);
+
+    container.appendChild(track);
+  });
+}
+
+// Load uploaded songs when the website opens
+loadUploadedSongs();
+  // Upload a song
 document.getElementById("uploadButton").addEventListener("click", async () => {
   const file = document.getElementById("songUpload").files[0];
   const message = document.getElementById("uploadMessage");
@@ -235,6 +291,7 @@ document.getElementById("uploadButton").addEventListener("click", async () => {
   }
 
   message.textContent = "Song uploaded successfully! ♡";
+  await loadUploadedSongs();
   document.getElementById("songUpload").value = "";
 });
 
