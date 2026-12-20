@@ -256,9 +256,30 @@ async function loadUploadedSongs() {
     download.download = song.name;
     download.textContent = "Download Song ♡";
 
-    track.appendChild(title);
-    track.appendChild(audio);
-    track.appendChild(download);
+   const deleteButton = document.createElement("button");
+deleteButton.textContent = "Delete Song ♡";
+deleteButton.addEventListener("click", async () => {
+  const confirmDelete = confirm("Are you sure you want to delete this song?");
+
+  if (!confirmDelete) return;
+
+  const { error } = await supabaseClient.storage
+    .from("love-songs")
+    .remove([song.name]);
+
+  if (error) {
+    alert("Unable to delete song: " + error.message);
+    return;
+  }
+
+  alert("Song deleted successfully! ♡");
+  await loadUploadedSongs();
+});
+
+track.appendChild(title);
+track.appendChild(audio);
+track.appendChild(download);
+track.appendChild(deleteButton);
 
     container.appendChild(track);
   });
