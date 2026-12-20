@@ -108,6 +108,24 @@ footer{text-align:center;padding:24px;font:11px Arial,sans-serif;letter-spacing:
   background: #6d263e;
   color: white;
 }
+ .song-number {
+  color: #b65d73;
+  font-size: 14px;
+  letter-spacing: 4px;
+  text-align: center;
+}
+
+.song-label {
+  color: #a47b82;
+  font: 10px Arial, sans-serif;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+.track h3 {
+  text-align: center;
+  font-family: Georgia, serif;
+}   
 </style>
 </head>
 <body>
@@ -148,35 +166,41 @@ footer{text-align:center;padding:24px;font:11px Arial,sans-serif;letter-spacing:
 
     <div class="track-list" id="trackList">
 
-      <div class="track">
-        <h3>♡ You Feel Like Home</h3>
-        <audio controls preload="metadata">
-          <source src="songs/You%20Feel%20Like%20Home.m4a" type="audio/mp4">
-        </audio>
-        <a href="songs/You%20Feel%20Like%20Home.m4a" download>
-          Download Song ♡
-        </a>
-      </div>
+<div class="track">
+  <div class="song-number">♡ 01 ♡</div>
+  <div class="song-label">A LITTLE PIECE OF MY HEART</div>
+  <h3>You Feel Like Home</h3>
+  <audio controls preload="metadata">
+    <source src="songs/You%20Feel%20Like%20Home.m4a" type="audio/mp4">
+  </audio>
+  <a href="songs/You%20Feel%20Like%20Home.m4a" download>
+    Download Song ♡
+  </a>
+</div>
 
       <div class="track">
-        <h3>♡ Sino Bang Mag-aakala</h3>
-        <audio controls preload="metadata">
-          <source src="songs/Sino%20Bang%20Mag-aakala.m4a" type="audio/mp4">
-        </audio>
-        <a href="songs/Sino%20Bang%20Mag-aakala.m4a" download>
-          Download Song ♡
-        </a>
-      </div>
+  <div class="song-number">♡ 02 ♡</div>
+  <div class="song-label">A PROMISE IN EVERY MELODY</div>
+  <h3>Sino Bang Mag-aakala</h3>
+  <audio controls preload="metadata">
+    <source src="songs/Sino%20Bang%20Mag-aakala.m4a" type="audio/mp4">
+  </audio>
+  <a href="songs/Sino%20Bang%20Mag-aakala.m4a" download>
+    Download Song ♡
+  </a>
+</div>
 
-      <div class="track">
-        <h3>♡ Akong Pahulay</h3>
-        <audio controls preload="metadata">
-          <source src="songs/Akong%20Pahulay.m4a" type="audio/mp4">
-        </audio>
-        <a href="songs/Akong%20Pahulay.m4a" download>
-          Download Song ♡
-        </a>
-      </div>
+<div class="track">
+  <div class="song-number">♡ 03 ♡</div>
+  <div class="song-label">MY PEACE, MY HOME</div>
+  <h3>Akong Pahulay</h3>
+  <audio controls preload="metadata">
+    <source src="songs/Akong%20Pahulay.m4a" type="audio/mp4">
+  </audio>
+  <a href="songs/Akong%20Pahulay.m4a" download>
+    Download Song ♡
+  </a>
+</div>
 <div id="uploadedSongs">
       <!-- Newly uploaded songs will appear here -->
     </div>
