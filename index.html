@@ -288,12 +288,13 @@ document.getElementById("loginButton").addEventListener("click", async () => {
   message.textContent = "";
 });
 
-  // Display songs uploaded to Supabase
+ // Display songs uploaded to Supabase
 async function loadUploadedSongs() {
   const container = document.getElementById("uploadedSongs");
-const { data: { user } } = await supabaseClient.auth.getUser();
 
-const isAdmin = user?.id === "a842a237-039e-42ec-b010-d17969bba934";
+  const { data: authData } = await supabaseClient.auth.getUser();
+  const isAdmin = authData.user?.id === "a842a237-039e-42ec-b010-d17969bba934";
+
   const { data, error } = await supabaseClient.storage
     .from("love-songs")
     .list("", {
