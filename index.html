@@ -291,7 +291,9 @@ document.getElementById("loginButton").addEventListener("click", async () => {
   // Display songs uploaded to Supabase
 async function loadUploadedSongs() {
   const container = document.getElementById("uploadedSongs");
+const { data: { user } } = await supabaseClient.auth.getUser();
 
+const isAdmin = user?.id === "a842a237-039e-42ec-b010-d17969bba934";
   const { data, error } = await supabaseClient.storage
     .from("love-songs")
     .list("", {
@@ -322,43 +324,47 @@ async function loadUploadedSongs() {
     const title = document.createElement("h3");
     title.textContent = "♡ " + song.name.replace(/^\d+_/, "").replace(/_/g, " ");
 
-    const audio = document.createElement("audio");
-    audio.controls = true;
-    audio.preload = "metadata";
-    audio.src = songUrl;
+   const audio = document.createElement("audio");
+audio.controls = true;
+audio.preload = "metadata";
+audio.src = songUrl;
 
-    const download = document.createElement("a");
-    download.href = songUrl;
-    download.download = song.name;
-    download.textContent = "Download Song ♡";
-
-   const deleteButton = document.createElement("button");
-deleteButton.textContent = "Delete Song ♡";
-deleteButton.addEventListener("click", async () => {
-  const confirmDelete = confirm("Are you sure you want to delete this song?");
-
-  if (!confirmDelete) return;
-
-  const { error } = await supabaseClient.storage
-    .from("love-songs")
-    .remove([song.name]);
-
-  if (error) {
-    alert("Unable to delete song: " + error.message);
-    return;
-  }
-
-  alert("Song deleted successfully! ♡");
-  await loadUploadedSongs();
-});
+const download = document.createElement("a");
+download.href = songUrl;
+download.download = song.name;
+download.textContent = "Download Song ♡";
 
 track.appendChild(title);
 track.appendChild(audio);
 track.appendChild(download);
-track.appendChild(deleteButton);
 
-    container.appendChild(track);
+if (isAdmin) {
+  const deleteButton = document.createElement("button");
+  deleteButton.textContent = "Delete Song ♡";
+
+  deleteButton.addEventListener("click", async () => {
+    const confirmDelete = confirm("Are you sure you want to delete this song?");
+
+    if (!confirmDelete) return;
+
+    const { error } = await supabaseClient.storage
+      .from("love-songs")
+      .remove([song.name]);
+
+    if (error) {
+      alert("Unable to delete song: " + error.message);
+      return;
+    }
+
+    alert("Song deleted successfully! ♡");
+    await loadUploadedSongs();
   });
+
+  track.appendChild(deleteButton);
+}
+
+container.appendChild(track);
+});
 }
 
 // Load uploaded songs when the website opens
