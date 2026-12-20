@@ -168,7 +168,7 @@ const SUPABASE_URL = "https://pcaqmijqoxwigeihlhny.supabase.co";
 
 const SUPABASE_ANON_KEY = "sb_publishable_4GBacycg-bNyfqwBl-gZLg_zQc8m3ZL";
 
-const supabase = window.supabase.createClient(
+const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_ANON_KEY
 );
@@ -189,7 +189,7 @@ document.getElementById("loginButton").addEventListener("click", async () => {
 
   message.textContent = "Logging in...";
 
-  const { data, error } = await supabase.auth.signInWithPassword({
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
     email,
     password
   });
@@ -200,7 +200,7 @@ document.getElementById("loginButton").addEventListener("click", async () => {
   }
 
   if (data.user.id !== "a842a237-039e-42ec-b010-d17969bba934") {
-    await supabase.auth.signOut();
+    await supabaseClient.auth.signOut();
     message.textContent = "You are not authorized to access the dashboard.";
     return;
   }
@@ -225,7 +225,7 @@ document.getElementById("uploadButton").addEventListener("click", async () => {
 
   message.textContent = "Uploading...";
 
-  const { error } = await supabase.storage
+  const { error } = await supabaseClient.storage
     .from("love-songs")
     .upload(filePath, file);
 
@@ -240,7 +240,7 @@ document.getElementById("uploadButton").addEventListener("click", async () => {
 
 // Log out
 document.getElementById("logoutButton").addEventListener("click", async () => {
-  await supabase.auth.signOut();
+  await supabaseClient.auth.signOut();
   document.getElementById("uploadArea").hidden = true;
   document.getElementById("loginArea").hidden = false;
   document.getElementById("adminPassword").value = "";
